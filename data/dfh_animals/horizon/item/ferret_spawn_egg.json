@@ -1,0 +1,8 @@
+{
+  "template": "minecraft:cat_spawn_egg",
+  "components": {
+    "!minecraft:entity_data": {},
+    "minecraft:item_model": "dfh_animals:ferret_spawn_egg",
+    "minecraft:item_name": { "translate": "item.dfh_animals.ferret_spawn_egg" }
+  }
+}

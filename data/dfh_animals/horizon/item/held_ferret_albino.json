@@ -1,0 +1,8 @@
+{
+  "template": "minecraft:stick",
+  "max_stack_size": 1,
+  "components": {
+    "minecraft:item_model": "dfh_animals:held_ferret",
+    "minecraft:item_name": { "translate": "item.dfh_animals.held_ferret" }
+  }
+}

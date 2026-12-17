@@ -1,0 +1,14 @@
+{
+  "entity.ferret.ambient": {
+    "sounds": [
+      { "name": "dfh_animals:ferret/idle1" },
+      { "name": "dfh_animals:ferret/idle2" }
+    ]
+  },
+  "entity.ferret.hurt": {
+    "sounds": [
+      { "name": "dfh_animals:ferret/hurt1" },
+      { "name": "dfh_animals:ferret/hurt2" }
+    ]
+  }
+}

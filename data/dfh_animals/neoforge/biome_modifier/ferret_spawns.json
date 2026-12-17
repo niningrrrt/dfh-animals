@@ -1,0 +1,5 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": ["minecraft:forest", "minecraft:taiga", "minecraft:dappled_forest"],
+  "spawners": { "type": "dfh_animals:ferret", "weight": 6, "minCount": 1, "maxCount": 1 }
+}
