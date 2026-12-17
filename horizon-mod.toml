@@ -1,14 +1,15 @@
 id = "dfh_animals"
 name = "DFH - Animals"
-version = "0.6.0"
+version = "0.6.1"
 description = "Gli animali DFH, fatti e animati in Roblox Studio: il furetto (6 mantelli, si addomestica con la carne, si siede, si prende in braccio con Shift + clic destro)."
 authors = ["DFH Productions"]
-# A wasm mod: Rust in src/, built to mod.wasm by `cargo horizon-mod build --wasm` against the SDK build Cargo.toml pins, beside data/ and assets/.
+# Mod NATIVA (stesso codice Rust della wasm): cosi' si installa col link GitHub come Core e Addons. Niente mixin.
 api = "0.2"
 side = "both"
 # registries: "May add blocks, items, mob effects and entity types to your worlds".
 capabilities = ["registries"]
 
-[wasm]
-sha512 = "b5b9c584549e8bcd4609e10867a45ddae2911bea18e6c96733d073971e6bd4ffc123f905ca60fc0477d16283fc8f39081adc5de1938508f2a71e15dbd26bfe25"
-toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
+[native]
+game = "26.3"
+horizon = "f1bb66f353cf67f2aa4665293fc75c8d91186fc7"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

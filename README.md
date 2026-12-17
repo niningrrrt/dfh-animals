@@ -15,4 +15,4 @@ Animali nuovi, modellati e animati a mano. Per ora il **furetto**:
 
 **Aggiornare:** in Installed mods premi **Check for updates** → **Update to …**.
 
-Mod WebAssembly (nessun compilatore per chi gioca), build Horizon `f1bb66f` (Nightly 2026-11-22). Per entrare nel DFH Server serve la stessa versione del server.
+Mod nativa (il launcher la compila da solo), build Horizon `f1bb66f` (Nightly 2026-11-22). Per entrare nel DFH Server serve la stessa versione del server.
