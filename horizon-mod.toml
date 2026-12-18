@@ -1,6 +1,6 @@
-id = "dfh_animals"
+﻿id = "dfh_animals"
 name = "DFH - Animals"
-version = "0.6.1"
+version = "0.6.2"
 description = "Gli animali DFH, fatti e animati in Roblox Studio: il furetto (6 mantelli, si addomestica con la carne, si siede, si prende in braccio con Shift + clic destro)."
 authors = ["DFH Productions"]
 # Mod NATIVA (stesso codice Rust della wasm): cosi' si installa col link GitHub come Core e Addons. Niente mixin.

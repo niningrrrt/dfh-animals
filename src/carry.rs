@@ -275,9 +275,19 @@ fn carried_by(host: &dyn ClientHost, entity: u32) -> Option<u8> {
     held_variant(&stack.item().id(host))
 }
 
+/// Chi tiene un furetto secondo la posa delle braccia: (id, mantello, millisecondi).
+static SEEN: Mutex<Vec<(u32, u8, u64)>> = Mutex::new(Vec::new());
+
 /// `get_arm_pose`: le braccia per l'oggetto "furetto in braccio".
 pub fn arm_pose(host: &dyn ClientHost, event: &GetArmPoseEvent<'_>) -> Option<ArmPose> {
-    held_variant(&event.stack.item().id(host))?;
+    let variant = held_variant(&event.stack.item().id(host))?;
+    // Ce lo segniamo: per gli ALTRI giocatori `hand_item` sul client non risponde, la posa si'
+    // (il gioco la chiede con l'oggetto in mano, appena prima di disegnare il giocatore).
+    if let Ok(mut seen) = SEEN.lock() {
+        let now = host.millis();
+        seen.retain(|(id, _, at)| *id != event.entity_id && now.saturating_sub(*at) < 1000);
+        seen.push((event.entity_id, variant, now));
+    }
     POSE.get().map(|t| ArmPose::Custom(*t))
 }
 
@@ -302,7 +312,9 @@ fn anim_time(game_time: i64, partial: f32) -> f32 {
 /// Nell'animazione Ferret_Carryon il furetto e' in piedi con le zampe davanti aperte di lato, a ~17 pixel
 /// da terra: le appoggiamo sugli avambracci (a ~19 pixel, 7 pixel davanti al giocatore).
 pub fn draw_third_person(host: &dyn ClientHost, event: &mut RenderPlayerPostEvent<'_>) {
-    let Some(variant) = carried_by(host, event.player.id) else { return };
+    let now = host.millis();
+    let seen = SEEN.lock().ok().and_then(|s| s.iter().find(|(id, _, at)| *id == event.player.id && now.saturating_sub(*at) < 250).map(|(_, v, _)| *v));
+    let Some(variant) = carried_by(host, event.player.id).or(seen) else { return };
     let draw = &mut *event.draw;
     let t = anim_time(draw.game_time(), event.player.partial);
     draw.push();
